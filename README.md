@@ -69,3 +69,21 @@ Needs: gcc/g++, make, perl, unshield, unzip, curl, git, flex, bison. Packaging a
 - Nokia's `qtmain.lib` works only with the RVCT compiler; compile `tests/phone/qtmain/*.cpp` into the app instead.
 - The Nokia SDK is proprietary (`sdk/Nokia_EULA.txt`). Do not redistribute `downloads/` or `sdk/`.
 - GCC4Symbian is CC BY-NC 4.0; `build-gcc.sh` follows its recipe and uses its files.
+- Tested on a Nokia 808 only. The N8, C7 and E7 run Symbian^3 too, but have not been tried.
+
+For S60 3rd Edition phones (N79, N82), use
+[symbian-s60v3-toolchain](https://github.com/RetroSym/symbian-s60v3-toolchain).
+
+## Support
+
+This toolchain is free. If it is useful to you, you can support its development.
+
+[![Support on Patreon](https://img.shields.io/badge/Support%20on-Patreon-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/c/manojanasuri)
+
+## Credit
+
+If you build on this, a link back to this repository is appreciated.
+
+## License
+
+MIT, see `LICENSE`. Files taken from GCC, GnuPoc and Qt keep their own licences, see `THIRD-PARTY.md`.

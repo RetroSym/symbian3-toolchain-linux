@@ -3,6 +3,21 @@
 GCC 12.1 + the Symbian^3 SDK v1.0 on x86_64 Linux, for native C++ apps (Nokia N8, C7, E7, 808).
 A new build for Linux; it contains no code from `fieldops-dev/symbian3-toolchain`, which is no longer public.
 
+## Download
+
+The [latest release](https://github.com/RetroSym/symbian3-toolchain-linux/releases/latest) has the compiler, the host
+tools and the C++17 library ready built, so you can skip the slow steps. It needs x86_64 Linux with glibc 2.38 or newer
+(`ldd --version` shows yours), and make, perl, python3, unshield, unzip, curl and patch.
+
+    tar xf symbian3-toolchain-linux-*-x86_64.tar.xz && cd symbian3-toolchain-linux-*-x86_64
+    sh scripts/fetch-sdk.sh       # Nokia's SDK, 866 MB from archive.org; it is not in the download
+    sh scripts/install-sdk.sh
+
+To pack a `.sis` you also need [ensymble](https://github.com/RetroSym/symbian-dev-kit) and Python 2; the example scripts look
+for them in the folder named by `TOOLS` (see `examples/hello-s3/build.sh`).
+
+The finished folder takes about 4 GB. Do not move it afterwards: `env.sh` holds its full path.
+
 ## Use
 
     . ./env.sh
@@ -52,7 +67,7 @@ What differs from a PC:
 Install it and open "S3 tests". It checks the standard library, a DLL, OpenGL ES 2 and Qt 4.7, and writes
 `E:\s3test.txt`. All 74 checks pass on a Nokia 808 (26 December 2026). The Qt test needs a Qt 4.7 `moc` for Linux (set `MOC`).
 
-## Set up from scratch
+## Build from source
 
     sh scripts/fetch-sources.sh
     sh scripts/fetch-sdk.sh           # 866 MB, archive.org

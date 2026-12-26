@@ -5,6 +5,7 @@ TOP=$(cd "$(dirname "$0")/.." && pwd)
 W=$TOP/build/sdks; SDK=$TOP/sdk; T=$SDK/epoc32/tools
 if [ ! -f "$SDK/.installed" ]; then
   if [ -e "$SDK" ]; then echo "unfinished $SDK: move it away first"; exit 1; fi
+  mkdir -p "$TOP/build"
   [ -d "$W" ] || cp -r "$TOP/src/gnupoc-package/sdks" "$W"
   # GnuPoc's bundled unshield is a 32-bit binary; use the system one
   mv "$W/unshield" "$W/unshield.bundled" 2>/dev/null || true
@@ -37,6 +38,13 @@ python3 "$TOP/scripts/qt-names.py" "$SDK/epoc32/include/mw"
 if [ ! -x "$TOP/gnupoc-bin/abld" ]; then
   (cd "$TOP/src/gnupoc-package/sdks" && ./install_wrapper "$TOP/gnupoc-bin")
   sed -i "s#^EKA2TOOLS=.*#EKA2TOOLS=$TOP/toolchain/bin#" "$TOP/gnupoc-bin/gnupoc-common.sh"
+fi
+# the release download has the C++ library ready made; from source, build-libstdcxx.sh adds it
+P=$TOP/prebuilt/libstdcxx; I=$SDK/epoc32/include/libstdcxx
+if [ -d "$P" ] && [ ! -e "$I" ]; then
+  cp -r "$P/include" "$I"
+  cp "$P/libstdcxx.lib" "$SDK/epoc32/release/armv5/urel/"
+  cp "$P/libstdcxx.lib" "$SDK/epoc32/release/armv5/udeb/" 2>/dev/null || true
 fi
 cat > "$TOP/env.sh" <<EOF
 # source this file:  . $TOP/env.sh

@@ -1,0 +1,24 @@
+// Standard library and DLL test. Writes E:\s3test.txt, then starts s3gl.exe and s3qt.exe.
+TARGET          s3test.exe
+TARGETTYPE      exe
+UID             0x100039CE 0xE7A3D51C
+SECUREID        0xE7A3D51C
+VENDORID        0
+VERSION         10.6
+CAPABILITY      NONE
+EPOCSTACKSIZE   0x14000
+EPOCHEAPSIZE    0x100000 0x4000000
+USERINCLUDE     ..\inc
+SOURCEPATH      ..\src
+SOURCE          s3test.cpp probe.cpp log.cpp
+#include "stdcxx.mmh"
+SYSTEMINCLUDE   \epoc32\include\mw \epoc32\include\platform \epoc32\include\platform\mw
+LIBRARY         efsrv.lib s3dll.lib
+SOURCEPATH      ..\data
+START RESOURCE  s3test.rss
+HEADER
+TARGETPATH      \resource\apps
+END
+START RESOURCE  s3test_reg.rss
+TARGETPATH      \private\10003a3f\import\apps
+END

@@ -1,0 +1,10 @@
+/src/
+downloads/
+build/
+logs/
+toolchain/
+/sdk/
+gnupoc-bin/
+env.sh
+cert/
+dist/

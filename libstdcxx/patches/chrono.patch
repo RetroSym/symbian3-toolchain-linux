@@ -1,0 +1,36 @@
+--- a/src/c++11/chrono.cc
++++ b/src/c++11/chrono.cc
+@@ -37,6 +37,11 @@
+ #include <sys/syscall.h>
+ #endif
+ 
++#ifdef __symbian__
++extern "C" long long __symbian_ticks(); // libstdcxx/src/clocks.cc
++extern "C" long long __symbian_utc();
++#endif
++
+ namespace std _GLIBCXX_VISIBILITY(default)
+ {
+ _GLIBCXX_BEGIN_NAMESPACE_VERSION
+@@ -51,7 +56,9 @@
+     system_clock::time_point
+     system_clock::now() noexcept
+     {
+-#ifdef _GLIBCXX_USE_CLOCK_REALTIME
++#ifdef __symbian__
++      return time_point(chrono::microseconds(__symbian_utc()));
++#elif defined(_GLIBCXX_USE_CLOCK_REALTIME)
+       timespec tp;
+       // -EINVAL, -EFAULT
+ #ifdef _GLIBCXX_USE_CLOCK_GETTIME_SYSCALL
+@@ -79,7 +86,9 @@
+     steady_clock::time_point
+     steady_clock::now() noexcept
+     {
+-#ifdef _GLIBCXX_USE_CLOCK_MONOTONIC
++#ifdef __symbian__
++      return time_point(chrono::milliseconds(__symbian_ticks()));
++#elif defined(_GLIBCXX_USE_CLOCK_MONOTONIC)
+       timespec tp;
+       // -EINVAL, -EFAULT
+ #ifdef _GLIBCXX_USE_CLOCK_GETTIME_SYSCALL

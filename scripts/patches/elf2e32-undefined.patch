@@ -1,0 +1,25 @@
+--- a/elf2e32/reloc.cpp
++++ b/elf2e32/reloc.cpp
+@@ -1,3 +1,4 @@
++#include <stdlib.h>
+ /*
+     Elf2e32
+     Copyright 2007 - 2009 Martin Storsjo
+@@ -134,11 +135,16 @@
+ }
+ 
+ void fixImportRelocation(uint32_t offset, FILE* out, const char* symbol, const char* lib, std::vector<const char*> libpath) {
++	if (lib == NULL) {
++		fprintf(stderr, "elf2e32: Error: undefined symbol %s\n", symbol);
++		exit(1);
++	}
+ 	for (std::vector<const char*>::iterator it = libpath.begin(); it != libpath.end(); it++) {
+ 		if (fixImportRelocation(offset, out, symbol, lib, *it))
+ 			return;
+ 	}
+-	printf("file not found %s\n", lib);
++	fprintf(stderr, "elf2e32: Error: cannot import %s from %s\n", symbol, lib);
++	exit(1);
+ }
+ 
+ uint32_t fixRelocation(uint32_t offset, FILE* out, uint32_t value) {

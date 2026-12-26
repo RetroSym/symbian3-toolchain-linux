@@ -1,0 +1,61 @@
+--- a/libsupc++/exception_ptr.h	2026-12-26 10:07:59.996607162 +0530
++++ b/libsupc++/exception_ptr.h	2026-12-26 10:07:59.996756869 +0530
+@@ -102,6 +102,9 @@
+       friend void std::rethrow_exception(exception_ptr);
+       template<typename _Ex>
+       friend exception_ptr std::make_exception_ptr(_Ex) _GLIBCXX_USE_NOEXCEPT;
++#ifdef __symbian__
++      friend exception_ptr __symbian_adopt(void*) _GLIBCXX_USE_NOEXCEPT;
++#endif
+ 
+     public:
+       exception_ptr() _GLIBCXX_USE_NOEXCEPT;
+@@ -233,8 +236,46 @@
+ 
+   } // namespace __exception_ptr
+ 
+-  /// Obtain an exception_ptr pointing to a copy of the supplied object.
+-#if (__cplusplus >= 201103L && __cpp_rtti) || __cpp_exceptions
++#ifdef __symbian__
++  // The phone's own runtime (drtaeabi.dll) throws and catches, so that Symbian leaves and C++
++  // exceptions mix. Its exception objects cannot be shared, so exception_ptr owns a copy.
++  namespace __exception_ptr
++  {
++    struct __symbian_holder
++    {
++      int _M_refs;
++      __symbian_holder() : _M_refs(0) { }
++      virtual ~__symbian_holder() { }
++      virtual void _M_throw() const = 0;
++      virtual const std::type_info* _M_type() const = 0;
++    };
++
++    template<typename _Ex>
++      struct __symbian_copy : __symbian_holder
++      {
++	_Ex _M_ex;
++	explicit __symbian_copy(const _Ex& __e) : _M_ex(__e) { }
++	void _M_throw() const { throw _Ex(_M_ex); }
++	const std::type_info* _M_type() const { return &typeid(_Ex); }
++      };
++
++    exception_ptr __symbian_adopt(void*) _GLIBCXX_USE_NOEXCEPT;
++  }
++
++  template<typename _Ex>
++    exception_ptr
++    make_exception_ptr(_Ex __ex) _GLIBCXX_USE_NOEXCEPT
++    {
++      try
++	{
++	  return __exception_ptr::__symbian_adopt(
++	    static_cast<__exception_ptr::__symbian_holder*>(
++	      new __exception_ptr::__symbian_copy<_Ex>(__ex)));
++	}
++      catch(...)
++	{ return current_exception(); }
++    }
++#elif (__cplusplus >= 201103L && __cpp_rtti) || __cpp_exceptions
+   template<typename _Ex>
+     exception_ptr
+     make_exception_ptr(_Ex __ex) _GLIBCXX_USE_NOEXCEPT

@@ -1,0 +1,11 @@
+--- a/src/c++11/cxx11-ios_failure.cc
++++ b/src/c++11/cxx11-ios_failure.cc
+@@ -109,7 +109,7 @@
+   ios_base::failure::what() const throw()
+   { return runtime_error::what(); }
+ 
+-#if __cpp_rtti
++#if __cpp_rtti && !defined(__symbian__) // needs hooks in the runtime
+   // These functions are defined in src/c++98/ios_failure.cc
+   extern void __construct_ios_failure(void*, const char*);
+   extern void __destroy_ios_failure(void*);

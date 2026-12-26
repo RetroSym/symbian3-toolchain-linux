@@ -1,0 +1,7 @@
+PRJ_PLATFORMS
+DEFAULT GCCE
+PRJ_MMPFILES
+s3dll.mmp
+s3test.mmp
+s3gl.mmp
+s3qt.mmp

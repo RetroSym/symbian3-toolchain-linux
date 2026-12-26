@@ -1,0 +1,7 @@
+src/
+downloads/
+build/
+logs/
+toolchain/
+sdk/
+gnupoc-bin/

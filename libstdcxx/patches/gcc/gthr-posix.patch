@@ -1,0 +1,44 @@
+--- a/libgcc/gthr-posix.h
++++ b/libgcc/gthr-posix.h
+@@ -47,6 +47,10 @@
+ typedef pthread_t __gthread_t;
+ typedef pthread_key_t __gthread_key_t;
+ typedef pthread_once_t __gthread_once_t;
++#ifdef __cplusplus
++extern "C"
++#endif
++int __symbian_once (pthread_once_t *, void (*) (void));
+ typedef pthread_mutex_t __gthread_mutex_t;
+ typedef pthread_mutex_t __gthread_recursive_mutex_t;
+ typedef pthread_cond_t __gthread_cond_t;
+@@ -660,7 +664,16 @@
+ __gthread_create (__gthread_t *__threadid, void *(*__func) (void*),
+ 		  void *__args)
+ {
+-  return __gthrw_(pthread_create) (__threadid, NULL, __func, __args);
++  /* Open C's default thread stack is 8 KB, too small for most C++ code */
++  pthread_attr_t __attr;
++  int __err = pthread_attr_init (&__attr);
++  if (__err)
++    return __err;
++  __err = pthread_attr_setstacksize (&__attr, 0x10000);
++  if (!__err)
++    __err = __gthrw_(pthread_create) (__threadid, &__attr, __func, __args);
++  pthread_attr_destroy (&__attr);
++  return __err;
+ }
+ 
+ static inline int
+@@ -696,10 +709,8 @@
+ static inline int
+ __gthread_once (__gthread_once_t *__once, void (*__func) (void))
+ {
+-  if (__gthread_active_p ())
+-    return __gthrw_(pthread_once) (__once, __func);
+-  else
+-    return -1;
++  /* __func may throw or nest; see libstdcxx/src/once.cc */
++  return __symbian_once (__once, __func);
+ }
+ 
+ static inline int

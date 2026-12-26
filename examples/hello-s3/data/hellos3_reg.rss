@@ -1,0 +1,12 @@
+#include <appinfo.rh>
+#include <hellos3.rsg>
+UID2 KUidAppRegistrationResourceFile
+UID3 0xE7A3D519
+RESOURCE APP_REGISTRATION_INFO
+    {
+    app_file = "hellos3";
+    localisable_resource_file = "\\resource\\apps\\hellos3";
+    localisable_resource_id = R_HELLOS3_INFO;
+    embeddability = KAppNotEmbeddable;
+    newfile = KAppDoesNotSupportNewFile;
+    }

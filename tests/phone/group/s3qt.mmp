@@ -1,0 +1,30 @@
+// Qt 4.7 test: event loop, signals and slots through moc, timers, threads, painting, QML.
+TARGET          s3qt.exe
+TARGETTYPE      exe
+UID             0x100039CE 0xE7A3D51E
+SECUREID        0xE7A3D51E
+VENDORID        0
+CAPABILITY      NONE
+EPOCSTACKSIZE   0x14000
+EPOCHEAPSIZE    0x100000 0x4000000
+STDCPP
+MACRO           QT_NO_STL QT_NO_DEBUG
+USERINCLUDE     ..\inc ..\src ..\moc
+SOURCEPATH      ..\src
+SOURCE          s3qt.cpp log.cpp
+SOURCEPATH      ..\moc
+SOURCE          moc_s3qt.cpp
+SOURCEPATH      ..\qtmain
+SOURCE          qts60main.cpp qts60main_mcrt0.cpp
+SYSTEMINCLUDE   \epoc32\include\mw \epoc32\include\stdapis \epoc32\include\stdapis\stlportv5 \epoc32\include \epoc32\include\platform \epoc32\include\platform\mw
+SYSTEMINCLUDE   \epoc32\include\mw\qtcore \epoc32\include\mw\qtgui \epoc32\include\mw\qtdeclarative
+LIBRARY         qtcore.lib qtgui.lib qtdeclarative.lib libc.lib libm.lib libpthread.lib libdl.lib
+LIBRARY         euser.lib efsrv.lib apparc.lib cone.lib eikcore.lib avkon.lib gdi.lib ws32.lib
+SOURCEPATH      ..\data
+START RESOURCE  s3qt.rss
+HEADER
+TARGETPATH      \resource\apps
+END
+START RESOURCE  s3qt_reg.rss
+TARGETPATH      \private\10003a3f\import\apps
+END

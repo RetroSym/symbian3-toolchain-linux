@@ -1,0 +1,2 @@
+Headers placed in front of the SDK's stdapis headers when libstdc++ is used. Each one includes
+the SDK header and adds what C99/C11 and libstdc++ need but the SDK hides or lacks.

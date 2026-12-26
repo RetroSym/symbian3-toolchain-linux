@@ -1,0 +1,15 @@
+// OpenGL ES 2.0 test: shaders, a triangle, pixel read-back and frame rate in a full-screen window.
+TARGET          s3gl.exe
+TARGETTYPE      exe
+UID             0x100039CE 0xE7A3D51D
+SECUREID        0xE7A3D51D
+VENDORID        0
+CAPABILITY      NONE
+EPOCSTACKSIZE   0x14000
+EPOCHEAPSIZE    0x100000 0x4000000
+USERINCLUDE     ..\inc
+SOURCEPATH      ..\src
+SOURCE          s3gl.cpp log.cpp
+SYSTEMINCLUDE   \epoc32\include
+SYSTEMINCLUDE   \epoc32\include\platform
+LIBRARY         euser.lib efsrv.lib ws32.lib gdi.lib libegl.lib libglesv2.lib

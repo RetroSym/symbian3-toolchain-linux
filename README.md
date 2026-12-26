@@ -10,14 +10,21 @@ A new build for Linux; it contains no code from `fieldops-dev/symbian3-toolchain
 
 Example with packaging: `sh examples/hello-s3/build.sh` makes `examples/hello-s3/dist/HelloS3.sis`.
 
-C++98 is the default, because the SDK headers need it. For newer C++, add this to the `.mmp`:
+C++98 is the default, because the SDK headers need it. For newer C++ with the standard library, see
+"C++ standard library" below. For the newer language only, add this to the `.mmp`:
 
     OPTION GCCE -std=gnu++17
 
 ## C++ standard library
 
-`tests/phone/group/stdcxx.mmh` has the `.mmp` lines for GCC's full C++17 library; copy it into a project and
-`#include` it from the `.mmp`. `libstdcxx.lib` is linked into the program, so nothing extra is installed on the phone.
+To use C++17 in a project:
+
+1. Copy `tests/phone/group/stdcxx.mmh` next to your `.mmp`.
+2. Add this line to the `.mmp`:
+
+       #include "stdcxx.mmh"
+
+`libstdcxx.lib` is linked into the program, so nothing extra is installed on the phone.
 It uses the phone's own exception runtime: `TRAP`, `User::Leave` and C++ `try`/`catch` work together.
 
 What differs from a PC:

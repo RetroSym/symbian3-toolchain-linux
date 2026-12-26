@@ -10,7 +10,7 @@ tools and the C++17 library ready built, so you can skip the slow steps. It need
 (`ldd --version` shows yours), and make, perl, python3, unshield, unzip, curl and patch.
 
     tar xf symbian3-toolchain-linux-*-x86_64.tar.xz && cd symbian3-toolchain-linux-*-x86_64
-    sh scripts/fetch-sdk.sh       # Nokia's SDK, 866 MB from archive.org; it is not in the download
+    sh scripts/fetch-sdk.sh       # Nokia's SDK, 866 MB from archive.org, or from RetroArchive if that fails; not in the download
     sh scripts/install-sdk.sh
 
 To pack a `.sis` you also need [ensymble](https://github.com/RetroSym/symbian-dev-kit) and Python 2; the example scripts look
@@ -70,7 +70,7 @@ Install it and open "S3 tests". It checks the standard library, a DLL, OpenGL ES
 ## Build from source
 
     sh scripts/fetch-sources.sh
-    sh scripts/fetch-sdk.sh           # 866 MB, archive.org
+    sh scripts/fetch-sdk.sh           # 866 MB, archive.org or RetroArchive
     sh scripts/build-host-tools.sh
     JOBS=2 sh scripts/build-gcc.sh    # the slow step; about 1 GB of memory per job
     sh scripts/install-sdk.sh
